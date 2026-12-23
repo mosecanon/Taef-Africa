@@ -1,10 +1,3 @@
-<?php
-/**
- * Admin Console Master Header
- */
-$activeTab = $activeTab ?? 'dashboard';
-$currentUser = $currentUser ?? ['username' => 'admin', 'role' => 'superadmin'];
-?>
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -82,16 +75,7 @@ $currentUser = $currentUser ?? ['username' => 'admin', 'role' => 'superadmin'];
                     <i data-lucide="shield-check" class="w-4 h-4"></i>
                     <span>Corporate Partners</span>
                 </a>
-
-                <a href="<?= url('/admin/awards') ?>" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all <?= ($activeTab === 'awards') ? 'bg-lime-accent text-black font-bold shadow-md shadow-lime-accent/20' : 'text-slate-400 hover:text-white hover:bg-emerald-950/40' ?>">
-                    <i data-lucide="trophy" class="w-4 h-4"></i>
-                    <span>Award Nominees</span>
-                    <?php if (!empty($awardsPending)): ?>
-                        <span class="ml-auto px-2 py-0.5 rounded-full bg-yellow-400 text-black text-[10px] font-bold"><?= (int) $awardsPending ?></span>
-                    <?php endif; ?>
-                </a>
             </nav>
-
         </div>
 
         <!-- Footer of Sidebar -->
@@ -151,4 +135,4 @@ $currentUser = $currentUser ?? ['username' => 'admin', 'role' => 'superadmin'];
         </header>
 
         <!-- Main Body Content -->
-        <main class="flex-1 p-6 md:p-8 space-y-8 bg-obsidian">
+        <main class="flex-1 p-6 md:p-8 space-y-8 bg-white/90 backdrop-blur-sm dark:bg-obsidian/90">

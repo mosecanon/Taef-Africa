@@ -4,17 +4,16 @@
  */
 include __DIR__ . '/layout/header.php';
 ?>
-
 <div class="space-y-8">
     
     <!-- Top Welcome Banner -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-emerald-950">
         <div>
-            <h1 class="text-2xl md:text-3xl font-display font-black text-white">Executive Secretariat Overview</h1>
+            <h1 class="text-2xl md:text-3xl font-display font-black text-slate-900">Executive Secretariat Overview</h1>
             <p class="text-xs text-slate-400 mt-1">Real-time status of delegate accreditations, speaker submissions, and plenary logistics.</p>
         </div>
         <div class="flex items-center gap-3">
-            <a href="<?= url('/admin/registrations/export') ?>" class="px-4 py-2.5 rounded-full bg-emerald-950 border border-emerald-500/30 text-lime-300 hover:bg-emerald-900 text-xs font-mono font-semibold inline-flex items-center gap-2 transition-all">
+            <a href="<?= url('/admin/registrations/export') ?>" class="px-4 py-2.5 rounded-full bg-emerald-950 border border-emerald-500/30 text-lime-300 hover:bg-emerald-900 text-xs font-mono font-semibold inline-flex items-center gap-2">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
                 <span>Export Accreditation CSV</span>
             </a>
@@ -34,7 +33,7 @@ include __DIR__ . '/layout/header.php';
                 <span>Accredited Delegates</span>
                 <i data-lucide="users" class="w-4 h-4 text-lime-400"></i>
             </div>
-            <div class="text-3xl font-display font-extrabold text-white">
+            <div class="text-3xl font-display font-extrabold text-slate-900">
                 <?= $regTotal ?>
             </div>
             <div class="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
@@ -48,7 +47,7 @@ include __DIR__ . '/layout/header.php';
                 <span>Plenary Faculty</span>
                 <i data-lucide="mic" class="w-4 h-4 text-ochre-gold"></i>
             </div>
-            <div class="text-3xl font-display font-extrabold text-white">
+            <div class="text-3xl font-display font-extrabold text-slate-900">
                 <?= $spkTotal ?>
             </div>
             <div class="text-[10px] font-mono text-ochre-gold flex items-center gap-1">
@@ -76,7 +75,7 @@ include __DIR__ . '/layout/header.php';
                 <span>Sponsorship Leads</span>
                 <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
             </div>
-            <div class="text-3xl font-display font-extrabold text-white">
+            <div class="text-3xl font-display font-extrabold text-slate-900">
                 <?= $partnerCount ?>
             </div>
             <div class="text-[10px] font-mono text-slate-400">
@@ -92,7 +91,7 @@ include __DIR__ . '/layout/header.php';
             <div class="flex items-center gap-3">
                 <i data-lucide="trophy" class="w-5 h-5 text-yellow-300"></i>
                 <div>
-                    <span class="text-white font-bold block text-sm">Award Nominees — African Excellence Awards 2027</span>
+                    <span class="text-slate-900 font-bold block text-sm">Award Nominees — African Excellence Awards 2027</span>
                     <span class="text-slate-400"><?= (int) ($awardsPending ?? 0) ?> nominations awaiting verification · <?= number_format((int) ($awardStats['candidates'] ?? 0)) ?> shortlisted · <?= number_format((int) ($awardStats['votes'] ?? 0)) ?> public votes · reply &amp; thank nominators from the desk</span>
                 </div>
             </div>
@@ -106,7 +105,7 @@ include __DIR__ . '/layout/header.php';
             <div class="flex items-center gap-3">
                 <i data-lucide="mic" class="w-5 h-5 text-lime-300"></i>
                 <div>
-                    <span class="text-white font-bold block text-sm">Speaker Nominees — TAEF 2027 Speaker Nominations</span>
+                    <span class="text-slate-900 font-bold block text-sm">Speaker Nominees — TAEF 2027 Speaker Nominations</span>
                     <span class="text-slate-400"><?= (int) ($speakerPending ?? 0) ?> nominations awaiting review from partners, sponsors &amp; ambassadors · automated thank-you sent on submission</span>
                 </div>
             </div>
@@ -120,13 +119,8 @@ include __DIR__ . '/layout/header.php';
             <span class="w-3 h-3 rounded-full <?= $isRedis ? 'bg-lime-400 animate-ping' : 'bg-emerald-400' ?>"></span>
             <div>
                 <span class="text-slate-400">Caching Engine:</span>
-                <span class="text-white font-bold ml-1"><?= htmlspecialchars($cacheDriver) ?></span>
+                <span class="text-slate-900 font-bold ml-1"><?= htmlspecialchars($cacheDriver) ?></span>
             </div>
-        </div>
-        <div class="flex items-center gap-4 text-slate-400 text-[11px]">
-            <span>Database: <strong class="text-lime-300">PDO SQLite</strong></span>
-            <span>Venue: <strong class="text-slate-200">JW Marriott Nairobi</strong></span>
-            <span>Target: <strong class="text-ochre-gold">April 2027</strong></span>
         </div>
     </div>
 
@@ -136,7 +130,7 @@ include __DIR__ . '/layout/header.php';
         <!-- Left: Recent Registrations (7 cols) -->
         <div class="lg:col-span-7 glass-panel p-6 rounded-2xl border border-emerald-500/20 space-y-4">
             <div class="flex items-center justify-between border-b border-emerald-950 pb-3">
-                <h3 class="text-sm font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <h3 class="text-sm font-mono font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
                     <i data-lucide="user-check" class="w-4 h-4 text-lime-400"></i>
                     <span>Recent Delegate Accreditations</span>
                 </h3>
@@ -164,7 +158,7 @@ include __DIR__ . '/layout/header.php';
                             <?php foreach ($recentRegs as $r): ?>
                                 <tr class="hover:bg-emerald-950/30 transition-colors">
                                     <td class="py-2.5 font-bold text-lime-300"><?= htmlspecialchars($r['pass_code']) ?></td>
-                                    <td class="py-2.5 text-white font-medium">
+                                    <td class="py-2.5 text-slate-900 font-medium">
                                         <?= htmlspecialchars($r['full_name']) ?>
                                         <span class="block text-[10px] text-slate-500"><?= htmlspecialchars($r['country']) ?></span>
                                     </td>
@@ -185,7 +179,7 @@ include __DIR__ . '/layout/header.php';
         <!-- Right: Incoming Speaker Pitches (5 cols) -->
         <div class="lg:col-span-5 glass-panel p-6 rounded-2xl border border-emerald-500/20 space-y-4">
             <div class="flex items-center justify-between border-b border-emerald-950 pb-3">
-                <h3 class="text-sm font-mono font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <h3 class="text-sm font-mono font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
                     <i data-lucide="mic" class="w-4 h-4 text-ochre-gold"></i>
                     <span>Speaker Applications</span>
                 </h3>
@@ -204,7 +198,7 @@ include __DIR__ . '/layout/header.php';
                         <div class="p-3.5 rounded-xl bg-black/50 border border-emerald-950 space-y-2 text-xs">
                             <div class="flex items-start justify-between gap-2">
                                 <div>
-                                    <h4 class="font-bold text-white"><?= htmlspecialchars($p['full_name']) ?></h4>
+                                    <h4 class="font-bold text-slate-900"><?= htmlspecialchars($p['full_name']) ?></h4>
                                     <span class="text-[10px] font-mono text-lime-400"><?= htmlspecialchars($p['designation']) ?> ~ <?= htmlspecialchars($p['organisation']) ?></span>
                                 </div>
                                 <span class="px-2 py-0.5 rounded-full text-[9px] font-mono <?= ($p['status'] === 'Approved') ? 'bg-emerald-950 text-lime-300 border border-lime-accent/30' : 'bg-ochre-gold/15 text-ochre-gold border border-ochre-gold/30' ?>">
@@ -225,7 +219,6 @@ include __DIR__ . '/layout/header.php';
                 <?php endif; ?>
             </div>
         </div>
-
     </div>
 
 </div>

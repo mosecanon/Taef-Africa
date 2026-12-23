@@ -12,10 +12,6 @@
     SetEnv DB_PASS your_secure_password_here
 </IfModule>
 
-# ==============================================================================
-# The African Executive Feature Summit 2027 - Apache URL Rewrite Configuration
-# ==============================================================================
-
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
@@ -39,6 +35,7 @@
     RewriteRule ^ index.php [QSA,L]
 </IfModule>
 
+<!-- Security headers -->
 <IfModule mod_headers.c>
     Header set X-Content-Type-Options "nosniff"
     Header set X-Frame-Options "SAMEORIGIN"
@@ -50,7 +47,7 @@
     Header set Cache-Control "no-store" "expr=%{REQUEST_URI} =~ m#^/api/#"
 </IfModule>
 
-# Static asset caching (1 year for versioned assets, 1 month for others)
+<!-- Static asset caching (1 year for versioned assets, 1 month for others) -->
 <IfModule mod_expires.c>
     ExpiresActive On
     ExpiresByType image/jpg "access plus 1 year"
@@ -65,7 +62,7 @@
     ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 
-# Cache-Control headers for static assets
+<!-- Cache-Control headers for static assets -->
 <IfModule mod_headers.c>
     <FilesMatch "\.(jpg|jpeg|png|webp|svg|ico|css|js)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
@@ -75,7 +72,7 @@
     </FilesMatch>
 </IfModule>
 
-# Enable compression
+<!-- Enable compression -->
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json
     AddOutputFilterByType DEFLATE image/svg+xml

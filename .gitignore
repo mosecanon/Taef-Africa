@@ -6,3 +6,5 @@
 /.agents/
 /scratch/
 /drift-form-01-preview.png
+/.playwright-cli/
+/landing-*.png

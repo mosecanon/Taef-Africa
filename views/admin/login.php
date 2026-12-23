@@ -32,13 +32,13 @@
 <body class="bg-obsidian text-slate-100 min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
     
     <!-- Background runway with heavy dark overlay -->
-    <div class="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none filter brightness-50" style="background-image: url('<?= url('/assets/images/summit-hero-bg.jpg') ?>');"></div>
+    <div class="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none filter brightness-50" style="background-image: url('<?= url('/assets/images/summit-hero-bg.webp') ?>');"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/90 to-obsidian"></div>
 
     <div class="relative z-10 w-full max-w-md">
         <!-- Logo Area -->
         <div class="text-center mb-8 space-y-3">
-            <img src="<?= url('/assets/images/summit-logo.png') ?>" alt="AEFS 2027 Logo" class="h-14 mx-auto w-auto object-contain filter drop-shadow">
+            <img src="<?= url('/assets/images/summit-logo.webp') ?>" alt="AEFS 2027 Logo" class="h-14 mx-auto w-auto object-contain filter drop-shadow">
             <div>
                 <span class="text-[10px] font-mono text-lime-400 uppercase tracking-widest block font-bold">Secretariat Protocol</span>
                 <h1 class="text-xl font-display font-black text-white">Executive Control Console</h1>

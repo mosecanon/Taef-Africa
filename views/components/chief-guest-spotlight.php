@@ -26,9 +26,12 @@
                 <!-- Very Big, High-Definition Chief Guest Poster (No overlay, full poster ratio, maximum visibility) -->
                 <div class="sm:col-span-5 flex justify-center">
                     <div class="relative w-full max-w-[420px] sm:max-w-none rounded-2xl overflow-hidden bg-black select-none transition-transform duration-500 ease-out hover:scale-[1.02] aspect-[717/1024]">
-                        <img src="<?= url('/assets/images/chief-guest-aden-duale.jpg?v=' . time()) ?>"
+                        <img src="<?= url('/assets/images/chief-guest-aden-duale.webp?v=' . time()) ?>"
                              alt="Hon. Aden Duale - Cabinet Secretary for Health, Kenya - Confirmed Chief Guest AEFS 2027"
-                             class="w-full h-full object-cover object-center block">
+                             class="w-full h-full object-cover object-center block"
+                             loading="lazy"
+                             width="717"
+                             height="1024">
                     </div>
                 </div>
 
@@ -77,9 +80,12 @@
 
                 <!-- Very Big, High-Definition Delegate Poster (Full vertical ratio, uncropped, maximum visibility) -->
                 <div class="relative w-full rounded-xl overflow-hidden bg-black select-none transition-transform duration-500 ease-out hover:scale-[1.01] aspect-[819/1024]">
-                    <img src="<?= url('/assets/images/delegate-open-soon-hd.jpg?v=' . time()) ?>"
+                    <img src="<?= url('/assets/images/delegate-open-soon-hd.webp?v=' . time()) ?>"
                          alt="Delegate Registration Opening Soon - The African Executive Feature Summit 2027"
-                         class="w-full h-full object-cover object-center block">
+                         class="w-full h-full object-cover object-center block"
+                         loading="lazy"
+                         width="819"
+                         height="1024">
                 </div>
 
                 <!-- Instant Priority Waitlist Notification Form -->

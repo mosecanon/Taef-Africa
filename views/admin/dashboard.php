@@ -86,6 +86,34 @@ include __DIR__ . '/layout/header.php';
 
     </div>
 
+    <!-- Awards Desk -->
+    <a href="<?= url('/admin/awards') ?>" class="block p-5 rounded-2xl bg-black/60 border border-yellow-400/25 hover:border-yellow-400/50 transition-all">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs font-mono">
+            <div class="flex items-center gap-3">
+                <i data-lucide="trophy" class="w-5 h-5 text-yellow-300"></i>
+                <div>
+                    <span class="text-white font-bold block text-sm">Award Nominees — African Excellence Awards 2027</span>
+                    <span class="text-slate-400"><?= (int) ($awardsPending ?? 0) ?> nominations awaiting verification · <?= number_format((int) ($awardStats['candidates'] ?? 0)) ?> shortlisted · <?= number_format((int) ($awardStats['votes'] ?? 0)) ?> public votes · reply &amp; thank nominators from the desk</span>
+                </div>
+            </div>
+            <span class="text-yellow-300 font-semibold">Open Awards Desk &rarr;</span>
+        </div>
+    </a>
+
+    <!-- Speaker Nominations Desk -->
+    <a href="<?= url('/admin/speaker-nominations') ?>" class="block p-5 rounded-2xl bg-black/60 border border-lime-accent/25 hover:border-lime-accent/50 transition-all">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs font-mono">
+            <div class="flex items-center gap-3">
+                <i data-lucide="mic" class="w-5 h-5 text-lime-300"></i>
+                <div>
+                    <span class="text-white font-bold block text-sm">Speaker Nominees — TAEF 2027 Speaker Nominations</span>
+                    <span class="text-slate-400"><?= (int) ($speakerPending ?? 0) ?> nominations awaiting review from partners, sponsors &amp; ambassadors · automated thank-you sent on submission</span>
+                </div>
+            </div>
+            <span class="text-lime-300 font-semibold">Review Nominations &rarr;</span>
+        </div>
+    </a>
+
     <!-- Cache & Architecture Health Widget -->
     <div class="p-5 rounded-2xl bg-black/60 border border-emerald-950 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs font-mono">
         <div class="flex items-center gap-3">
@@ -98,7 +126,7 @@ include __DIR__ . '/layout/header.php';
         <div class="flex items-center gap-4 text-slate-400 text-[11px]">
             <span>Database: <strong class="text-lime-300">PDO SQLite</strong></span>
             <span>Venue: <strong class="text-slate-200">JW Marriott Nairobi</strong></span>
-            <span>Target: <strong class="text-ochre-gold">March 2027</strong></span>
+            <span>Target: <strong class="text-ochre-gold">April 2027</strong></span>
         </div>
     </div>
 

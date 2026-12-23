@@ -12,7 +12,7 @@
 
         <!-- Stage Main Visual (High-Resolution Render) -->
         <img id="stage-main-visual"
-             src="<?= url('/assets/images/summit-main-stage.jpg') ?>"
+             src="<?= url('/assets/images/summit-main-stage.webp') ?>"
              alt="The African Executive Feature Summit 2027 - Nairobi, Kenya"
              class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.01]">
 

@@ -1,9 +1,12 @@
 <?php
 namespace App\Controllers;
 
+use App\Awards;
+use App\SpeakerNominations;
 use App\Cache;
 use App\Database;
 use App\Router;
+use App\Security;
 use PDO;
 
 class PageController
@@ -52,71 +55,101 @@ class PageController
 
     public function home(): void
     {
-        $pdo = Database::getConnection();
-        $stmt = $pdo->query("SELECT * FROM speakers WHERE is_keynote = 1 ORDER BY sort_order ASC LIMIT 4");
-        $keynoteSpeakers = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
         $this->renderWithCache('page_home', 'home', [
             'pageTitle' => "The African Executive Feature Summit 2027 | Shaping Africa's Future",
-            'metaDesc' => "The preeminent continental gathering for corporate CEOs, founders, institutional investors, and policymakers. March 2027 at JW Marriott, Nairobi, Kenya.",
+            'metaDesc' => "The premier continental leadership platform convening corporate executives, founders, investors, policymakers, and innovators to shape Africa's economic trajectory.",
             'activeNav' => 'Home',
-            'speakers' => $keynoteSpeakers,
-            'tracks' => $this->config['conversation_tracks'],
-            'pillars' => $this->config['pillars']
+            'tracks' => $this->config['conversation_tracks'] ?? [],
+            'pillars' => $this->config['pillars'] ?? []
         ]);
     }
 
     public function about(): void
     {
-        $this->renderWithCache('page_about', 'about', [
-            'pageTitle' => "About The Summit | Platform for Collective Progress",
-            'metaDesc' => "Discover the vision, mission, and the 6 defining continental conversation tracks shaping the 2027 African Executive Feature Summit in Nairobi.",
-            'activeNav' => 'About',
-            'tracks' => $this->config['conversation_tracks']
-        ]);
+        header("Location: " . Router::url('/#about'), true, 302);
+        exit;
     }
 
     public function speakers(): void
     {
-        $pdo = Database::getConnection();
-        $stmt = $pdo->query("SELECT * FROM speakers ORDER BY is_keynote DESC, sort_order ASC");
-        $allSpeakers = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        $this->renderWithCache('page_speakers', 'speakers', [
-            'pageTitle' => "Distinguished Speakers & Thought Leaders | AEFS 2027",
-            'metaDesc' => "Meet the visionaries, corporate executives, innovators, and institutional leaders taking the plenary stage in Nairobi.",
-            'activeNav' => 'Speakers',
-            'speakers' => $allSpeakers,
-            'categories' => $this->config['speaker_categories']
-        ]);
+        header("Location: " . Router::url('/speaker-nominations'), true, 302);
+        exit;
     }
 
     public function partnerships(): void
     {
-        $this->renderWithCache('page_partnerships', 'partnerships', [
-            'pageTitle' => "Strategic Partnerships & Corporate Sponsorship | AEFS 2027",
-            'metaDesc' => "Position your institution at the center of African commerce. Explore Title, Platinum, Sector, and Knowledge partnership tiers.",
-            'activeNav' => 'Partnerships',
-            'tiers' => $this->config['partnership_tiers']
-        ]);
+        header("Location: " . Router::url('/#partnerships'), true, 302);
+        exit;
     }
 
     public function register(): void
     {
-        // Registration page has interactive client form, but static shell can be cached
-        $this->renderWithCache('page_register', 'register', [
-            'pageTitle' => "Executive Concierge Registration | AEFS 2027",
-            'metaDesc' => "Secure your invitation to The African Executive Feature Summit 2027. Exclusive pass generation for C-suite leaders, founders, and investors.",
-            'activeNav' => 'Register'
-        ]);
+        header("Location: " . Router::url('/#partnerships'), true, 302);
+        exit;
     }
 
     public function contact(): void
     {
-        $this->renderWithCache('page_contact', 'contact', [
-            'pageTitle' => "Contact Summit Concierge | Nairobi, Kenya",
-            'metaDesc' => "Connect with the organizing committee for general enquiries, sponsorship dossiers, speaker participation, and VIP reservations.",
-            'activeNav' => 'Contact'
-        ]);
+        header("Location: " . Router::url('/#contact'), true, 302);
+        exit;
+    }
+
+    public function awards(): void
+    {
+        // Awards is dynamic (phase, live counts, per-session CSRF token,
+        // voter state) and must never be served from the page cache.
+        Security::startSession();
+        Security::sendSecurityHeaders(false);
+        header('Cache-Control: private, no-store');
+
+        $config = require __DIR__ . '/../../config/awards.php';
+        $this->config = $this->config; // keep summit config available to layout
+
+        $awards = new Awards();
+        $awards->ensureSchema();
+        $phase = $awards->phase();
+        $categories = $awards->categoriesWithCounts();
+        $stats = $awards->stats();
+        $candidates = in_array($phase['key'], ['voting', 'verification', 'results'], true)
+            ? $awards->candidates()
+            : [];
+        $grouped = [];
+        foreach ($candidates as $candidate) {
+            $grouped[$candidate['category_slug']][] = $candidate;
+        }
+
+        $pageTitle = "The African Executive Feature Awards 2027 | AEFS";
+        $metaDesc = "Nominate Africa's finest CEOs, founders and leaders — and vote for the 2027 African Excellence Awards, revealed at the African Executive Feature Summit gala in Nairobi.";
+        $activeNav = 'Awards';
+        $csrfToken = Security::csrfToken();
+        $formStartedAt = time();
+
+        include __DIR__ . '/../../views/layout/header.php';
+        include __DIR__ . '/../../views/pages/awards.php';
+        include __DIR__ . '/../../views/layout/footer.php';
+    }
+
+    public function speakerNominations(): void
+    {
+        // Dynamic per-session CSRF token — never serve from page cache.
+        Security::startSession();
+        Security::sendSecurityHeaders(false);
+        header('Cache-Control: private, no-store');
+
+        $awardsConfig = require __DIR__ . '/../../config/awards.php';
+        $countries = array_merge($awardsConfig['countries'], ['Diaspora / Other']);
+        $tracks = SpeakerNominations::trackTitles();
+        $formats = SpeakerNominations::formats();
+        $genders = SpeakerNominations::genders();
+
+        $pageTitle = "Nominate a Speaker | The African Executive Feature Summit 2027";
+        $metaDesc = "Nominate a distinguished speaker for TAEF 2027 — thought leaders, industry experts, entrepreneurs, policymakers and changemakers aligning with our thematic tracks.";
+        $activeNav = 'Speakers';
+        $csrfToken = Security::csrfToken();
+        $formStartedAt = time();
+
+        include __DIR__ . '/../../views/layout/header.php';
+        include __DIR__ . '/../../views/pages/speaker-nominations.php';
+        include __DIR__ . '/../../views/layout/footer.php';
     }
 }

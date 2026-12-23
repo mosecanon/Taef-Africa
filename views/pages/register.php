@@ -180,7 +180,7 @@
                             <p id="preview-role" class="text-lime-300 font-semibold">[Designation] ~ [Company]</p>
                             <p id="preview-country" class="text-slate-400">[Country]</p>
                             <div class="text-[11px] text-ochre-gold pt-2">
-                                March 24-26, 2027 ~ JW Marriott Hotel Nairobi, Kenya
+                                JW Marriott Hotel Nairobi, Kenya
                             </div>
                         </div>
 

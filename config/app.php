@@ -10,40 +10,29 @@ return [
     'theme' => "Shaping Africa's Future",
     'tagline' => 'A Continent of Possibilities. A Future Worth Shaping.',
     'year' => 2027,
-    'dates' => 'March 24 - 26, 2027',
-    'date_iso' => '2027-03-24T09:00:00+03:00',
-    'venue' => 'JW Marriott Hotel, Nairobi, Kenya',
     'city' => 'Nairobi',
     'country' => 'Kenya',
     'timezone' => 'Africa/Nairobi',
-    'coordinates' => [
-        'lat' => -1.2676,
-        'lng' => 36.8045
-    ],
 
     // Contact Details
     'contact' => [
-        'general_email' => 'concierge@africanexecutivesummit.com',
-        'partnership_email' => 'partnerships@africanexecutivesummit.com',
-        'speaker_email' => 'speakers@africanexecutivesummit.com',
-        'phone' => '+254 (0) 20 800 2027',
+        'general_email' => 'partner@taef.africa',
+        'partnership_email' => 'partner@taef.africa',
+        'phone' => '+254 704 245887',
         'social' => [
             'linkedin' => 'https://linkedin.com/company/african-executive-summit',
             'instagram' => 'https://instagram.com/africanexecutivesummit',
-            'facebook' => 'https://facebook.com/africanexecutivesummit',
             'youtube' => 'https://youtube.com/@africanexecutivesummit'
         ]
     ],
 
-    // Navigation Structure
+    // Navigation Structure - Single Premium Landing Page Anchors
     'navigation' => [
-        ['label' => 'Home', 'url' => '/'],
-        ['label' => 'About', 'url' => '/about'],
-        ['label' => 'Thematic Tracks', 'url' => '/about#tracks'],
-        ['label' => 'Speakers', 'url' => '/speakers'],
-        ['label' => 'Partnerships', 'url' => '/partnerships'],
-        ['label' => 'Register', 'url' => '/register', 'highlight' => true],
-        ['label' => 'Contact', 'url' => '/contact']
+        ['label' => 'About', 'url' => '#about'],
+        ['label' => 'Conversations', 'url' => '#conversations'],
+        ['label' => 'The People', 'url' => '#people'],
+        ['label' => 'Experience', 'url' => '#experience'],
+        ['label' => 'Partnerships', 'url' => '#partnerships'],
     ],
 
     // The 6 Summit Conversation Areas from Document

@@ -145,7 +145,7 @@ CREATE TABLE `sessions` (
     `track_id` VARCHAR(50) NOT NULL,
     `title` VARCHAR(255) NOT NULL,
     `stage` VARCHAR(100) NOT NULL DEFAULT 'Main Plenary Hall',
-    `day_date` VARCHAR(30) NOT NULL DEFAULT 'Day 1 ~ March 24, 2027',
+    `day_date` VARCHAR(30) NOT NULL DEFAULT 'Day 1 ~ April 27, 2027',
     `start_time` VARCHAR(20) NOT NULL DEFAULT '10:00 AM',
     `end_time` VARCHAR(20) NOT NULL DEFAULT '11:00 AM',
     `format` VARCHAR(50) NOT NULL DEFAULT 'Keynote Address',
@@ -287,7 +287,7 @@ VALUES
     'leadership',
     'Plenary Opening Address: The Architecture of African Enterprise',
     'Main Plenary Hall ~ JW Marriott',
-    'Day 1 ~ March 24, 2027',
+    'Day 1 ~ April 27, 2027',
     '09:30 AM',
     '10:30 AM',
     'Keynote Address',
@@ -299,7 +299,7 @@ VALUES
     'innovation-tech',
     'Deploying Sovereign AI Infrastructure & Enterprise Foundations',
     'Nairobi Frontier Stage',
-    'Day 1 ~ March 24, 2027',
+    'Day 1 ~ April 27, 2027',
     '11:00 AM',
     '12:15 PM',
     'Executive Panel',
@@ -311,9 +311,178 @@ VALUES
     'investment-trade',
     'Unlocking the $3.4T Single Market: Cross-Border Tariff Harmonization',
     'AfCFTA Bilateral Room',
-    'Day 2 ~ March 25, 2027',
+    'Day 1 ~ April 27, 2027',
     '02:00 PM',
     '03:30 PM',
     'Closed-Door Deal Roundtable',
     'Scheduled'
 ) ON DUPLICATE KEY UPDATE `title`=`title`;
+
+-- -----------------------------------------------------------------------------
+-- African Excellence Awards 2027 (non-destructive append; categories are seeded
+-- idempotently by App\Awards::ensureSchema at runtime)
+-- -----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `award_categories` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `slug` VARCHAR(80) NOT NULL,
+    `title` VARCHAR(150) NOT NULL,
+    `description` TEXT NOT NULL,
+    `eligibility` TEXT NOT NULL,
+    `icon` VARCHAR(50) NOT NULL DEFAULT 'award',
+    `candidate_type` VARCHAR(20) NOT NULL DEFAULT 'person',
+    `sort_order` INT NOT NULL DEFAULT 0,
+    `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_award_categories_slug` (`slug`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `award_candidates` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `category_id` INT UNSIGNED NOT NULL,
+    `candidate_key` VARCHAR(64) NOT NULL,
+    `full_name` VARCHAR(150) NOT NULL,
+    `designation` VARCHAR(150) NOT NULL DEFAULT '',
+    `organisation` VARCHAR(180) NOT NULL DEFAULT '',
+    `country` VARCHAR(100) NOT NULL DEFAULT '',
+    `bio` TEXT DEFAULT NULL,
+    `photo_url` VARCHAR(255) DEFAULT NULL,
+    `status` VARCHAR(20) NOT NULL DEFAULT 'Shortlisted',
+    `is_winner` TINYINT(1) NOT NULL DEFAULT 0,
+    `is_featured` TINYINT(1) NOT NULL DEFAULT 0,
+    `votes_count` INT NOT NULL DEFAULT 0,
+    `nominations_count` INT NOT NULL DEFAULT 1,
+    `sort_order` INT NOT NULL DEFAULT 0,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_award_candidates_cat_key` (`category_id`, `candidate_key`),
+    KEY `idx_award_candidates_status` (`status`),
+    KEY `idx_award_candidates_category` (`category_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `award_nominations` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_ref` VARCHAR(24) NOT NULL,
+    `category_id` INT UNSIGNED NOT NULL,
+    `candidate_id` INT UNSIGNED DEFAULT NULL,
+    `nominee_key` VARCHAR(64) NOT NULL,
+    `nominee_name` VARCHAR(150) NOT NULL,
+    `nominee_title` VARCHAR(150) NOT NULL DEFAULT '',
+    `nominee_org` VARCHAR(180) NOT NULL,
+    `nominee_country` VARCHAR(100) NOT NULL,
+    `nominee_email` VARCHAR(254) DEFAULT NULL,
+    `nominee_link` VARCHAR(255) DEFAULT NULL,
+    `reason` TEXT NOT NULL,
+    `nominator_name` VARCHAR(150) NOT NULL,
+    `nominator_email` VARCHAR(254) NOT NULL,
+    `nominator_email_hash` VARCHAR(64) NOT NULL,
+    `nominator_org` VARCHAR(180) DEFAULT NULL,
+    `nominator_country` VARCHAR(100) DEFAULT NULL,
+    `relationship` VARCHAR(50) NOT NULL DEFAULT 'Member of the Public',
+    `consent` TINYINT(1) NOT NULL DEFAULT 0,
+    `marketing_optin` TINYINT(1) NOT NULL DEFAULT 0,
+    `status` VARCHAR(20) NOT NULL DEFAULT 'Pending',
+    `admin_note` VARCHAR(500) DEFAULT NULL,
+    `ip_hash` VARCHAR(64) NOT NULL,
+    `user_agent_hash` VARCHAR(64) NOT NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_award_nominations_ref` (`public_ref`),
+    KEY `idx_award_nominations_status` (`status`),
+    KEY `idx_award_nominations_category` (`category_id`),
+    KEY `idx_award_nominations_email_hash` (`nominator_email_hash`),
+    KEY `idx_award_nominations_nominee` (`category_id`, `nominee_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `award_votes` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `candidate_id` INT UNSIGNED NOT NULL,
+    `category_id` INT UNSIGNED NOT NULL,
+    `voter_name` VARCHAR(150) NOT NULL,
+    `voter_email_hash` VARCHAR(64) NOT NULL,
+    `voter_country` VARCHAR(100) DEFAULT NULL,
+    `marketing_optin` TINYINT(1) NOT NULL DEFAULT 0,
+    `ip_hash` VARCHAR(64) NOT NULL,
+    `user_agent_hash` VARCHAR(64) NOT NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_award_votes_cat_email` (`category_id`, `voter_email_hash`),
+    KEY `idx_award_votes_candidate` (`candidate_id`),
+    KEY `idx_award_votes_ip` (`ip_hash`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `award_audit_log` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `admin_id` INT UNSIGNED DEFAULT NULL,
+    `admin_username` VARCHAR(80) DEFAULT NULL,
+    `action` VARCHAR(60) NOT NULL,
+    `entity_type` VARCHAR(60) NOT NULL,
+    `entity_id` INT UNSIGNED DEFAULT NULL,
+    `details` VARCHAR(500) DEFAULT NULL,
+    `ip_hash` VARCHAR(64) NOT NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    KEY `idx_award_audit_created` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- -----------------------------------------------------------------------------
+-- TAEF 2027 Speaker Nominations (also provisioned idempotently at runtime)
+-- -----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `speaker_nominations` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `public_ref` VARCHAR(24) NOT NULL,
+    `nominator_name` VARCHAR(150) NOT NULL,
+    `nominator_org` VARCHAR(180) NOT NULL,
+    `nominator_title` VARCHAR(150) NOT NULL,
+    `nominator_email` VARCHAR(254) NOT NULL,
+    `nominator_email_hash` VARCHAR(64) NOT NULL,
+    `nominator_phone` VARCHAR(50) NOT NULL,
+    `nominee_name` VARCHAR(150) NOT NULL,
+    `nominee_title` VARCHAR(150) NOT NULL,
+    `nominee_org` VARCHAR(180) NOT NULL,
+    `nominee_country` VARCHAR(100) NOT NULL,
+    `nominee_email` VARCHAR(254) NOT NULL,
+    `nominee_key` VARCHAR(64) NOT NULL,
+    `bio` TEXT NOT NULL,
+    `track` VARCHAR(50) NOT NULL,
+    `session_format` VARCHAR(50) NOT NULL,
+    `topic` VARCHAR(255) NOT NULL,
+    `contribution` TEXT NOT NULL,
+    `linkedin_url` VARCHAR(255) DEFAULT NULL,
+    `speaking_links` TEXT DEFAULT NULL,
+    `publications` TEXT DEFAULT NULL,
+    `diversity_text` TEXT NOT NULL,
+    `nominee_gender` VARCHAR(30) DEFAULT NULL,
+    `confirm_accuracy` TINYINT(1) NOT NULL DEFAULT 0,
+    `confirm_no_guarantee` TINYINT(1) NOT NULL DEFAULT 0,
+    `confirm_nominee_informed` TINYINT(1) NOT NULL DEFAULT 0,
+    `status` VARCHAR(20) NOT NULL DEFAULT 'Pending',
+    `admin_note` VARCHAR(500) DEFAULT NULL,
+    `ip_hash` VARCHAR(64) NOT NULL,
+    `user_agent_hash` VARCHAR(64) NOT NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_speaker_nominations_ref` (`public_ref`),
+    KEY `idx_speaker_nominations_status` (`status`),
+    KEY `idx_speaker_nominations_track` (`track`),
+    KEY `idx_speaker_nominations_email_hash` (`nominator_email_hash`),
+    KEY `idx_speaker_nominations_nominee` (`nominee_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `nominator_messages` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `kind` VARCHAR(30) NOT NULL,
+    `nomination_id` INT UNSIGNED NOT NULL DEFAULT 0,
+    `nomination_ref` VARCHAR(24) DEFAULT NULL,
+    `to_email` VARCHAR(254) NOT NULL,
+    `to_name` VARCHAR(150) DEFAULT NULL,
+    `subject` VARCHAR(255) NOT NULL,
+    `body` TEXT NOT NULL,
+    `channel` VARCHAR(30) NOT NULL DEFAULT 'auto_thank_you',
+    `status` VARCHAR(20) NOT NULL DEFAULT 'logged',
+    `admin_username` VARCHAR(100) DEFAULT NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    KEY `idx_nominator_messages_nomination` (`kind`, `nomination_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

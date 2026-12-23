@@ -124,7 +124,7 @@ include __DIR__ . '/layout/header.php';
     <div id="tab-sessions" class="spk-tab-content space-y-6 hidden">
         <div class="glass-panel p-6 rounded-2xl border border-emerald-500/20 space-y-4">
             <h3 class="text-sm font-mono font-bold text-white uppercase tracking-wider">
-                JW Marriott Plenary Stage Schedule // March 2027
+                JW Marriott Plenary Stage Schedule // April 2027
             </h3>
 
             <div class="space-y-3">

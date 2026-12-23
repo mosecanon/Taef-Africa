@@ -47,7 +47,7 @@ $currentUser = $currentUser ?? ['username' => 'admin', 'role' => 'superadmin'];
             
             <!-- Branding -->
             <a href="<?= url('/admin') ?>" class="block">
-                <img src="<?= url('/assets/images/summit-logo.png') ?>" alt="AEFS Logo" class="h-10 w-auto object-contain filter drop-shadow">
+                <img src="<?= url('/assets/images/summit-logo.webp') ?>" alt="AEFS Logo" class="h-10 w-auto object-contain filter drop-shadow">
                 <span class="text-[10px] font-mono text-lime-400 uppercase tracking-widest mt-2 block font-semibold">
                     Secretariat Console
                 </span>
@@ -65,6 +65,14 @@ $currentUser = $currentUser ?? ['username' => 'admin', 'role' => 'superadmin'];
                     <span>Speakers & Vetting</span>
                 </a>
 
+                <a href="<?= url('/admin/speaker-nominations') ?>" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all <?= ($activeTab === 'speaker-nominations') ? 'bg-lime-accent text-black font-bold shadow-md shadow-lime-accent/20' : 'text-slate-400 hover:text-white hover:bg-emerald-950/40' ?>">
+                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    <span>Speaker Nominees</span>
+                    <?php if (!empty($speakerPending)): ?>
+                        <span class="ml-auto px-2 py-0.5 rounded-full bg-yellow-400 text-black text-[10px] font-bold"><?= (int) $speakerPending ?></span>
+                    <?php endif; ?>
+                </a>
+
                 <a href="<?= url('/admin/registrations') ?>" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all <?= ($activeTab === 'registrations') ? 'bg-lime-accent text-black font-bold shadow-md shadow-lime-accent/20' : 'text-slate-400 hover:text-white hover:bg-emerald-950/40' ?>">
                     <i data-lucide="users" class="w-4 h-4"></i>
                     <span>Delegate Roster</span>
@@ -73,6 +81,14 @@ $currentUser = $currentUser ?? ['username' => 'admin', 'role' => 'superadmin'];
                 <a href="<?= url('/admin/partners') ?>" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all <?= ($activeTab === 'partners') ? 'bg-lime-accent text-black font-bold shadow-md shadow-lime-accent/20' : 'text-slate-400 hover:text-white hover:bg-emerald-950/40' ?>">
                     <i data-lucide="shield-check" class="w-4 h-4"></i>
                     <span>Corporate Partners</span>
+                </a>
+
+                <a href="<?= url('/admin/awards') ?>" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all <?= ($activeTab === 'awards') ? 'bg-lime-accent text-black font-bold shadow-md shadow-lime-accent/20' : 'text-slate-400 hover:text-white hover:bg-emerald-950/40' ?>">
+                    <i data-lucide="trophy" class="w-4 h-4"></i>
+                    <span>Award Nominees</span>
+                    <?php if (!empty($awardsPending)): ?>
+                        <span class="ml-auto px-2 py-0.5 rounded-full bg-yellow-400 text-black text-[10px] font-bold"><?= (int) $awardsPending ?></span>
+                    <?php endif; ?>
                 </a>
             </nav>
 

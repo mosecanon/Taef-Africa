@@ -16,11 +16,11 @@
             <div id="vip-card-glare" class="vip-glare"></div>
 
             <!-- Background Texture with faint Nairobi Runway visual -->
-            <div class="absolute inset-0 opacity-20 pointer-events-none bg-cover bg-center" style="background-image: url('<?= url('/assets/images/summit-hero-bg.jpg') ?>');"></div>
+            <div class="absolute inset-0 opacity-20 pointer-events-none bg-cover bg-center" style="background-image: url('<?= url('/assets/images/summit-hero-bg.webp') ?>');"></div>
 
             <!-- Top Header on Pass: Clean, zoomed-in official logo -->
             <div class="relative z-10 flex items-center justify-between">
-                <img src="<?= url('/assets/images/summit-logo.png') ?>" alt="AEFS 2027 Emblem" class="h-9 md:h-10 w-auto object-contain filter drop-shadow">
+                <img src="<?= url('/assets/images/summit-logo.webp') ?>" alt="AEFS 2027 Emblem" class="h-9 md:h-10 w-auto object-contain filter drop-shadow">
                 <div class="px-2.5 py-0.5 rounded-full bg-lime-accent/20 border border-lime-accent/40 text-lime-300 font-mono text-[10px] uppercase font-bold tracking-wider">
                     Accredited
                 </div>
@@ -31,7 +31,7 @@
                 <!-- Circular Avatar with Neon Ring -->
                 <div class="relative w-28 h-28 md:w-32 md:h-32 rounded-full p-1 bg-gradient-to-b from-lime-accent via-emerald-500 to-transparent shadow-xl shadow-lime-accent/15 mb-2 group/avatar">
                     <div class="w-full h-full rounded-full overflow-hidden bg-emerald-950 border-2 border-black relative">
-                        <img id="pass-avatar" src="<?= url('/assets/images/vip-delegate-poster.jpg') ?>" alt="Delegate Portrait" class="w-full h-full object-cover object-top scale-110">
+                        <img id="pass-avatar" src="<?= url('/assets/images/vip-delegate-poster.webp') ?>" alt="Delegate Portrait" class="w-full h-full object-cover object-top scale-110">
                     </div>
                     <!-- Live Verified Pulse -->
                     <span class="absolute bottom-1 right-2 w-4 h-4 rounded-full bg-lime-accent border-2 border-black shadow flex items-center justify-center text-[9px] text-black font-bold" title="Accredited Executive">
@@ -61,7 +61,7 @@
                     V.I.P
                 </div>
                 <div class="font-mono text-[10px] text-slate-400 uppercase tracking-widest mt-1">
-                    MARCH, 2027 ~ JW MARRIOTT NAIROBI, KENYA
+                    JW MARRIOTT NAIROBI, KENYA
                 </div>
             </div>
 

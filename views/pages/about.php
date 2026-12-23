@@ -11,7 +11,7 @@
 
     <!-- Hero Background Image -->
     <div class="absolute inset-0 z-0">
-        <img src="<?= url('/assets/images/summit-hero-bg.jpg') ?>" alt="Summit stage" class="w-full h-full object-cover opacity-40" aria-hidden="true">
+        <img src="<?= url('/assets/images/summit-hero-bg.webp') ?>" alt="Summit stage" class="w-full h-full object-cover opacity-40" aria-hidden="true" fetchpriority="high" loading="eager">
     </div>
 
     <div class="max-w-7xl mx-auto px-6 md:px-8 relative z-10 text-center space-y-4">
@@ -35,7 +35,7 @@
 
         <!-- Executive Stage Image Strip -->
         <div class="relative rounded-3xl overflow-hidden border border-emerald-950/40 shadow-2xl mb-8">
-            <img src="<?= url('/assets/images/summit-main-stage.jpg') ?>" alt="The African Executive Feature Summit main stage" class="w-full h-[400px] md:h-[520px] object-cover opacity-90">
+            <img src="<?= url('/assets/images/summit-main-stage.webp') ?>" alt="The African Executive Feature Summit main stage" class="w-full h-[400px] md:h-[520px] object-cover opacity-90" loading="lazy" width="1200" height="800">
             <div class="absolute inset-0 bg-obsidian/40 flex items-center justify-center">
                 <span class="text-lime-400 font-display font-bold text-2xl md:text-3xl tracking-widest uppercase bg-obsidian/60 px-6 py-2 rounded border border-lime-accent/30 backdrop-blur-sm">
                     Where African Enterprise Convenes

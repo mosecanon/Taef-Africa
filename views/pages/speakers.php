@@ -33,9 +33,12 @@
                 <div class="lg:col-span-4 flex justify-center">
                     <div class="relative group">
                         <div class="w-full max-w-[380px] sm:max-w-[420px] rounded-2xl overflow-hidden bg-black aspect-[717/1024]">
-                            <img src="<?= url('/assets/images/chief-guest-aden-duale.jpg?v=' . time()) ?>"
+                            <img src="<?= url('/assets/images/chief-guest-aden-duale.webp?v=' . time()) ?>"
                                  alt="Hon. Aden Duale - Cabinet Secretary for Health, Kenya"
-                                 class="w-full h-full object-cover object-center block group-hover:scale-105 transition-transform duration-500">
+                                 class="w-full h-full object-cover object-center block group-hover:scale-105 transition-transform duration-500"
+                                 loading="lazy"
+                                 width="717"
+                                 height="1024">
                         </div>
                     </div>
                 </div>
@@ -47,7 +50,7 @@
                             Ministerial Keynote
                         </span>
                         <span class="px-2.5 py-0.5 rounded bg-black/60 border border-white/10 text-slate-400 font-mono text-[10px] uppercase">
-                            March 2027 Plenary
+                            Grand Plenary
                         </span>
                     </div>
 
@@ -110,7 +113,7 @@
             <?php foreach ($speakers as $spk): ?>
                 <div class="group speaker-card drift-box rounded-2xl bg-emerald-950/50 border border-lime-accent/30 flex flex-col justify-between h-shadow transition-all hover:border-lime-accent/50 hover:box-shadow-lg" data-category="<?= htmlspecialchars($spk['category']) ?>">
                     <div class="relative overflow-hidden rounded-t-2xl bg-emerald-950">
-                        <img src="<?= htmlspecialchars($spk['photo_url']) ?>" alt="<?= htmlspecialchars($spk['full_name']) ?>" class="w-full h-48 object-cover object-top group-hover:scale-105 transition-all duration-500 filter grayscale group-hover:grayscale-0">
+                        <img src="<?= htmlspecialchars($spk['photo_url']) ?>" alt="<?= htmlspecialchars($spk['full_name']) ?>" class="w-full h-48 object-cover object-top group-hover:scale-105 transition-all duration-500 filter grayscale group-hover:grayscale-0" loading="lazy" width="600" height="400">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent group-hover:from-black/60 transition-all duration-500"></div>
                         <div class="absolute top-3 right-3 flex items-center gap-1.5 z-10">
                             <?php if ($spk['is_keynote']): ?>
@@ -150,7 +153,7 @@
                         </p>
 
                         <div class="pt-2 border-t border-emerald-950 flex items-center justify-between">
-                            <span class="text-[11px] font-mono text-slate-500">March 2027 Plenary</span>
+                            <span class="text-[11px] font-mono text-slate-500">Grand Plenary</span>
                             <button class="view-bio-btn text-xs font-mono font-bold text-lime-accent hover:underline flex items-center gap-1"
                                 data-name="<?= htmlspecialchars($spk['full_name']) ?>"
                                 data-role="<?= htmlspecialchars($spk['designation']) ?>"
@@ -170,7 +173,7 @@
         </div>
 
         <div class="text-center font-mono text-xs text-slate-500 ">
-            Confirmed plenary speakers will continue to be announced progressively leading up to March 2027.
+            Confirmed plenary speakers will continue to be announced progressively leading up to the summit.
         </div>
 
     </div>

@@ -104,6 +104,12 @@ class Router
 
         $normalizedUri = $this->normalizePath($uri);
 
+        // CORS preflight for API routes (allow-list enforced in Security)
+        if ($method === 'OPTIONS') {
+            Security::handlePreflight();
+            return;
+        }
+
         // Check if route exists
         if (isset($this->routes[$method][$normalizedUri])) {
             $handler = $this->routes[$method][$normalizedUri];
@@ -117,6 +123,18 @@ class Router
             $handler = $this->routes[$method][$altUri];
             $this->executeHandler($handler);
             return;
+        }
+
+        // Known path, wrong method
+        $otherMethod = $method === 'GET' ? 'POST' : 'GET';
+        if (isset($this->routes[$otherMethod][$normalizedUri])) {
+            http_response_code(405);
+            header('Allow: ' . $otherMethod . ', OPTIONS');
+            if (strpos($normalizedUri, '/api/') === 0) {
+                header('Content-Type: application/json; charset=utf-8');
+                echo json_encode(['success' => false, 'message' => 'Method not allowed.']);
+                return;
+            }
         }
 
         // 404 Not Found
@@ -148,15 +166,21 @@ class Router
             <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-emerald-950/20 via-black to-black -z-10"></div>
             <div class="max-w-xl mx-auto text-center space-y-6">
                 <span class="inline-block px-4 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-lime-400 font-mono text-xs uppercase tracking-widest">
-                    Error 404 // Protocol Deviation
+                    Let us get you back on track
                 </span>
-                <h1 class="text-4xl md:text-5xl font-serif text-white tracking-tight">Executive Dossier Not Found</h1>
+                <h1 class="text-4xl md:text-5xl font-display font-bold text-white tracking-tight">We couldn&rsquo;t find that page</h1>
                 <p class="text-slate-400 text-sm md:text-base leading-relaxed">
-                    The requested route <code class="text-lime-300 font-mono px-2 py-0.5 rounded bg-emerald-950/60"><?= htmlspecialchars($uri) ?></code> does not exist within the 2027 Summit directory.
+                    The page you are looking for may have moved, or the link may have a small typo. No harm done — choose one of these instead:
                 </p>
                 <div class="pt-4 flex flex-wrap justify-center gap-4">
                     <a href="<?= self::url('/') ?>" class="px-6 py-3 rounded-full bg-lime-400 text-black font-semibold hover:bg-lime-300 transition-all text-sm tracking-wide">
                         Return to Plenary
+                    </a>
+                    <a href="<?= self::url('/awards') ?>" class="px-6 py-3 rounded-full border border-emerald-500/30 text-white hover:bg-emerald-950/40 transition-all text-sm">
+                        African Excellence Awards
+                    </a>
+                    <a href="<?= self::url('/speaker-nominations') ?>" class="px-6 py-3 rounded-full border border-emerald-500/30 text-white hover:bg-emerald-950/40 transition-all text-sm">
+                        Nominate a Speaker
                     </a>
                     <a href="<?= self::url('/contact') ?>" class="px-6 py-3 rounded-full border border-emerald-500/30 text-white hover:bg-emerald-950/40 transition-all text-sm">
                         Contact Summit Concierge

@@ -2,6 +2,11 @@
 # The African Executive Feature Summit 2027 - Apache URL Rewrite Configuration
 # ==============================================================================
 
+<!-- MySQL environment variables are commented out for SQLite default.
+     To enable MySQL on cPanel, uncomment the block below and ensure
+     cPanel has created the database and user with appropriate privileges.
+-->
+<!--
 <IfModule mod_env.c>
     SetEnv DB_CONNECTION mysql
     SetEnv DB_HOST localhost
@@ -10,6 +15,7 @@
     SetEnv DB_USER acegqjbb_taef_user
     SetEnv DB_PASS admin123
 </IfModule>
+-->
 
 <IfModule mod_rewrite.c>
     RewriteEngine On

@@ -2,6 +2,15 @@
 # The African Executive Feature Summit 2027 - Apache URL Rewrite Configuration
 # ==============================================================================
 
+<IfModule mod_env.c>
+    SetEnv DB_CONNECTION mysql
+    SetEnv DB_HOST localhost
+    SetEnv DB_PORT 3306
+    SetEnv DB_NAME acegqjbb_taef
+    SetEnv DB_USER acegqjbb_taef_user
+    SetEnv DB_PASS admin123
+</IfModule>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
@@ -10,7 +19,7 @@
 
     # Block application internals and deployment metadata from HTTP access
     RewriteRule ^(?:config|database|src|vendor|cache|scratch|\.git)(?:/|$) - [F,L,NC]
-    RewriteRule ^(?:composer\.(?:json|lock)|\.cpanel\.yml|\.env(?:\..*)?)$ - [F,L,NC]
+    RewriteRule ^(?:composer\.(?:json|lock)|\.cpanel\.yml|\.env(?:\\..*)?)$ - [F,L,NC]
 
     # Pass Authorization Header to PHP
     RewriteCond %{HTTP:Authorization} .
@@ -54,10 +63,10 @@
 
 <!-- Cache-Control headers for static assets -->
 <IfModule mod_headers.c>
-    <FilesMatch "\.(jpg|jpeg|png|webp|svg|ico|css|js)$">
+    <FilesMatch "\\.(jpg|jpeg|png|webp|svg|ico|css|js)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
-    <FilesMatch "\.(json|html|php)$">
+    <FilesMatch "\\.(json|html|php)$">
         Header set Cache-Control "no-store, no-cache, must-revalidate"
     </FilesMatch>
 </IfModule>

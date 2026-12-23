@@ -208,7 +208,7 @@ if ($savedJson !== null) {
                 <div>
                     <label for="nominee-contribution" class="block text-xs font-mono uppercase tracking-wider text-slate-600 mb-1.5">Proposed Contribution <span class="text-emerald-700">*</span></label>
                     <textarea id="nominee-contribution" name="contribution" required rows="5" placeholder="The unique value, expertise, insights or perspectives the speaker would bring to TAEF 2027…" class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-200 text-obsidian placeholder-slate-400 text-sm focus:outline-none focus:border-gold-accent focus:ring-2 focus:ring-gold-accent/20 transition-all resize-y"><?= $esc($savedState['contribution'] ?? '') ?></textarea>
-                    <p class="text-[11px] font-mono text-slate-500 mt-1.5"><span id="contribution-count">0</span> characters · minimum 100</p>
+                    <p class="text-[11px] font-mono text-slate-500 mt-1.5"><span id="contribution-count">0</span> characters · minimum 10</p>
                 </div>
             </fieldset>
 
@@ -235,7 +235,7 @@ if ($savedJson !== null) {
                 <div>
                     <label for="nominee-diversity" class="block text-xs font-mono uppercase tracking-wider text-slate-600 mb-1.5">How does this nominee contribute to TAEF's diversity goals? <span class="text-emerald-700">*</span></label>
                     <textarea id="nominee-diversity" name="diversity_text" required rows="4" placeholder="Gender balance, regional representation, diversity of expertise or underrepresented perspectives…" class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-200 text-obsidian placeholder-slate-400 text-sm focus:outline-none focus:border-gold-accent focus:ring-2 focus:ring-gold-accent/20 transition-all resize-y"><?= $esc($savedState['diversity_text'] ?? '') ?></textarea>
-                    <p class="text-[11px] font-mono text-slate-500 mt-1.5"><span id="diversity-count">0</span> characters · minimum 50</p>
+                    <p class="text-[11px] font-mono text-slate-500 mt-1.5"><span id="diversity-count">0</span> characters · minimum 10</p>
                 </div>
                 <div>
                     <label for="nominee-gender" class="block text-xs font-mono uppercase tracking-wider text-slate-600 mb-1.5">Nominee's Gender <span class="text-slate-500 normal-case">(if known and voluntarily disclosed)</span></label>

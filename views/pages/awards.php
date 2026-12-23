@@ -282,7 +282,7 @@ $esc = static fn($v): string => htmlspecialchars((string) ($v ?? ''), ENT_QUOTES
                     <div>
                         <label for="nominee-reason" class="block text-xs font-mono uppercase tracking-wider text-slate-600 mb-1.5">Why does this leader deserve recognition? <span class="text-emerald-700">*</span></label>
                         <textarea id="nominee-reason" name="reason" required minlength="100" maxlength="2000" rows="5" placeholder="Share specific outcomes: growth achieved, people employed or developed, markets opened, institutions strengthened…" class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-200 text-obsidian placeholder-slate-400 text-sm focus:outline-none focus:border-gold-accent focus:ring-2 focus:ring-gold-accent/20 transition-all resize-y"></textarea>
-                        <p class="text-[11px] font-mono text-slate-500 mt-1.5 flex justify-between"><span id="reason-count">0</span> / 2000 characters · minimum 100</p>
+                        <p class="text-[11px] font-mono text-slate-500 mt-1.5 flex justify-between"><span id="reason-count">0</span> / 2000 characters · minimum 10</p>
                     </div>
                 </fieldset>
 

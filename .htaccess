@@ -2,6 +2,16 @@
 # The African Executive Feature Summit 2027 - Apache URL Rewrite Configuration
 # ==============================================================================
 
+# --- MySQL Environment (set these in cPanel after creating the DB/user) ---
+<IfModule mod_env.c>
+    SetEnv DB_CONNECTION mysql
+    SetEnv DB_HOST localhost
+    SetEnv DB_PORT 3306
+    SetEnv DB_NAME taef_africa_summit
+    SetEnv DB_USER taef_user
+    SetEnv DB_PASS your_secure_password_here
+</IfModule>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 

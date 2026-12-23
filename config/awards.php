@@ -30,13 +30,13 @@ return [
     // ISO-8601 with Africa/Nairobi offset (UTC+03:00). Closing instants are inclusive.
     'timeline' => [
         'nominations_open'  => '2026-12-01T00:00:00+03:00',
-        'nominations_close' => '2027-01-31T23:59:59+03:00',
+        'nominations_close' => '2027-01-15T23:59:59+03:00',
         'voting_open'       => '2027-02-05T00:00:00+03:00',
         'voting_close'      => '2027-02-28T23:59:59+03:00',
         'gala'              => '2027-04-27T19:00:00+03:00',
     ],
     'display' => [
-        'nominations' => '1 Dec 2026 – 31 Jan 2027',
+        'nominations' => '1 Dec 2026 – 15 Jan 2027',
         'shortlist'   => 'Shortlist announced 5 Feb 2027',
         'voting'      => '5 – 28 Feb 2027',
         'gala'        => '27 April 2027',

@@ -24,7 +24,7 @@ jobs:
           port: 21
           protocol: ftps
           security: loose
-          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR && secrets.FTP_SERVER_DIR != './' && secrets.FTP_SERVER_DIR || 'taef.africa/' }}
           dangerous-clean-slate: false
           exclude: |
             **/.git*

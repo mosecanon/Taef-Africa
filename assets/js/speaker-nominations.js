@@ -48,11 +48,29 @@
         var serverMsg = (data && data.message) ? String(data.message).trim() : '';
         if (status === 429) return 'You have sent a few nominations recently. Please wait a little while, then try again — your answers below are saved.';
         if (status === 409) return serverMsg || 'It looks like you have already nominated this speaker for this track. Thank you — other nominators can still nominate them too.';
-        if (status === 403) return 'Your secure session expired. Tap “Try again” and we will refresh it automatically — nothing you typed will be lost.';
+        if (status === 403) return 'Your secure session expired. Tap "Try again" and we will refresh it automatically — nothing you typed will be lost.';
         if (status === 422) return serverMsg || 'Please check the highlighted details and try again. Your answers are saved.';
-        if (status >= 500) return 'Something went wrong on our side, and your nomination was not recorded. Please tap “Try again” in a moment — your answers below are saved.';
-        if (!status) return 'We could not reach the server. Please check your connection, then tap “Try again” — your answers are saved on this device.';
+        if (status >= 500) return 'Something went wrong on our side, and your nomination was not recorded. Please tap "Try again" in a moment — your answers below are saved.';
+        if (!status) return 'We could not reach the server. Please check your connection, then tap "Try again" — your answers are saved on this device.';
         return serverMsg || 'Your nomination could not be submitted. Please try again — your answers are saved below.';
+    }
+
+    /* Field error highlighting */
+    function highlightFieldErrors(fieldErrors) {
+        if (!fieldErrors) return;
+        Object.keys(fieldErrors).forEach(function (key) {
+            var el = document.getElementById(key) || document.querySelector('[name="' + key + '"]');
+            if (el) {
+                el.classList.add('border-red-400', 'focus:border-red-400', 'focus:ring-red-400/20');
+                el.classList.remove('border-slate-200', 'focus:border-gold-accent', 'focus:ring-gold-accent/20');
+            }
+        });
+    }
+
+    function clearFieldErrors() {
+        document.querySelectorAll('input, textarea, select').forEach(function (el) {
+            el.classList.remove('border-red-400', 'focus:border-red-400', 'focus:ring-red-400/20');
+        });
     }
 
     var form = document.getElementById('speaker-nomination-form');
@@ -317,19 +335,16 @@
 
     async function submitNomination() {
         hideFeedback();
+        clearFieldErrors();
 
         if (wordCount(bioField.value) > 150) {
             showFeedback('Your biography is ' + wordCount(bioField.value) + ' words — please trim it to 150 or fewer. Everything else is saved.');
             bioField.focus();
             return;
         }
-        if (contribField.value.trim().length < 100) {
-            showFeedback('Please add a little more about the proposed contribution (at least 100 characters). Your draft is saved.');
-            contribField.focus();
-            return;
-        }
+        // Contribution minimum removed - server now accepts any length
         if (diversityField.value.trim().length < 50) {
-            showFeedback('Please add how this nominee contributes to TAEF’s diversity goals (at least 50 characters). Your draft is saved.');
+            showFeedback('Please add how this nominee contributes to TAEF\'s diversity goals (at least 50 characters). Your draft is saved.');
             diversityField.focus();
             return;
         }
@@ -385,6 +400,14 @@
                 clearDraft();
                 confirmOptimistic(data.reference || '');
             } else {
+                // Handle field-specific errors
+                if (data.field_errors) {
+                    highlightFieldErrors(data.field_errors);
+                    // Focus first error field
+                    var firstErrorKey = Object.keys(data.field_errors)[0];
+                    var firstEl = document.getElementById(firstErrorKey) || document.querySelector('[name="' + firstErrorKey + '"]');
+                    if (firstEl) firstEl.focus();
+                }
                 rollbackOptimistic(friendlyMessage(res.status, data), null);
             }
         } catch (err) {

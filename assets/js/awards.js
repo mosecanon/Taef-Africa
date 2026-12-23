@@ -333,78 +333,102 @@
         reasonField.addEventListener('input', function () { reasonCount.textContent = reasonField.value.length; });
     }
 
-    if (nominationForm) {
-        var feedback = document.getElementById('nomination-feedback');
-        var submitBtn = document.getElementById('nomination-submit-btn');
+    /* Helper: highlight specific field errors */
+function highlightFieldErrors(fieldErrors) {
+    if (!fieldErrors) return;
+    Object.keys(fieldErrors).forEach(function (key) {
+        var el = document.getElementById(key) || document.querySelector('[name="' + key + '"]');
+        if (el) {
+            el.classList.add('border-red-400', 'focus:border-red-400', 'focus:ring-red-400/20');
+            el.classList.remove('border-slate-200', 'focus:border-gold-accent', 'focus:ring-gold-accent/20');
+        }
+    });
+}
 
-        nominationForm.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            feedback.classList.add('hidden');
-            feedback.textContent = '';
+function clearFieldErrors() {
+    document.querySelectorAll('input, textarea, select').forEach(function (el) {
+        el.classList.remove('border-red-400', 'focus:border-red-400', 'focus:ring-red-400/20');
+    });
+}
 
-            if ((reasonField.value.trim().length) < 100) {
-                showFeedback(feedback, 'Please tell us, in at least 100 characters, why this leader deserves recognition.', false);
-                reasonField.focus();
-                return;
-            }
+if (nominationForm) {
+    var feedback = document.getElementById('nomination-feedback');
+    var submitBtn = document.getElementById('nomination-submit-btn');
 
-            var token = await fetchCsrfToken();
-            var origHtml = submitBtn.innerHTML;
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span>Submitting securely…</span>';
+    nominationForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        feedback.classList.add('hidden');
+        feedback.textContent = '';
+        clearFieldErrors();
 
-            var payload = {
-                _csrf: token,
-                category: document.getElementById('nom-category').value,
-                nominee_name: document.getElementById('nominee-name').value.trim(),
-                nominee_title: document.getElementById('nominee-title').value.trim(),
-                nominee_org: document.getElementById('nominee-org').value.trim(),
-                nominee_country: document.getElementById('nominee-country').value,
-                nominee_email: document.getElementById('nominee-email').value.trim(),
-                nominee_link: document.getElementById('nominee-link').value.trim(),
-                reason: reasonField.value.trim(),
-                nominator_name: document.getElementById('nominator-name').value.trim(),
-                nominator_email: document.getElementById('nominator-email').value.trim(),
-                nominator_org: document.getElementById('nominator-org').value.trim(),
-                nominator_country: document.getElementById('nominator-country').value,
-                relationship: document.getElementById('nominator-relationship').value,
-                consent: document.getElementById('nomination-consent').checked ? '1' : '',
-                marketing_optin: document.getElementById('nomination-optin').checked ? '1' : '',
-                website_url: nominationForm.querySelector('input[name="website_url"]').value || '',
-                form_started_at: nominationForm.querySelector('input[name="form_started_at"]').value
-            };
+        // Client-side validation removed - server handles all validation
+        // (no more 100-char minimum for reason field)
 
-            try {
-                var res = await fetch(APP_URL + '/api/awards/nominate', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-Token': token },
-                    credentials: 'same-origin',
-                    body: JSON.stringify(payload)
-                });
-                var data = await res.json().catch(function () { return {}; });
-                if (data.csrf_token) setCsrfEverywhere(data.csrf_token);
+        var token = await fetchCsrfToken();
+        var origHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Submitting securely…</span>';
 
-                if (data.success || res.ok) {
-                    var refEl = document.getElementById('nomination-reference');
-                    if (refEl) refEl.textContent = data.reference || '';
-                    nominationForm.classList.add('hidden');
-                    var success = document.getElementById('nomination-success');
-                    if (success) {
-                        success.classList.remove('hidden');
-                        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
-                    refreshIcons();
-                } else {
-                    showFeedback(feedback, friendlyMessage(res.status, data), false);
+        var payload = {
+            _csrf: token,
+            category: document.getElementById('nom-category').value,
+            nominee_name: document.getElementById('nominee-name').value.trim(),
+            nominee_title: document.getElementById('nominee-title').value.trim(),
+            nominee_org: document.getElementById('nominee-org').value.trim(),
+            nominee_country: document.getElementById('nominee-country').value,
+            nominee_email: document.getElementById('nominee-email').value.trim(),
+            nominee_link: document.getElementById('nominee-link').value.trim(),
+            reason: reasonField.value.trim(),
+            nominator_name: document.getElementById('nominator-name').value.trim(),
+            nominator_email: document.getElementById('nominator-email').value.trim(),
+            nominator_org: document.getElementById('nominator-org').value.trim(),
+            nominator_country: document.getElementById('nominator-country').value,
+            relationship: document.getElementById('nominator-relationship').value,
+            consent: document.getElementById('nomination-consent').checked ? '1' : '',
+            marketing_optin: document.getElementById('nomination-optin').checked ? '1' : '',
+            website_url: nominationForm.querySelector('input[name="website_url"]').value || '',
+            form_started_at: nominationForm.querySelector('input[name="form_started_at"]').value
+        };
+
+        try {
+            var res = await fetch(APP_URL + '/api/awards/nominate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-Token': token },
+                credentials: 'same-origin',
+                body: JSON.stringify(payload)
+            });
+            var data = await res.json().catch(function () { return {}; });
+            if (data.csrf_token) setCsrfEverywhere(data.csrf_token);
+
+            if (data.success || res.ok) {
+                var refEl = document.getElementById('nomination-reference');
+                if (refEl) refEl.textContent = data.reference || '';
+                nominationForm.classList.add('hidden');
+                var success = document.getElementById('nomination-success');
+                if (success) {
+                    success.classList.remove('hidden');
+                    success.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
-            } catch (err) {
-                showFeedback(feedback, 'We could not reach the server. Please check your connection and try again — your answers are saved on this device.', false);
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = origHtml;
                 refreshIcons();
+            } else {
+                // Handle field-specific errors
+                if (data.field_errors) {
+                    highlightFieldErrors(data.field_errors);
+                    // Focus first error field
+                    var firstErrorKey = Object.keys(data.field_errors)[0];
+                    var firstEl = document.getElementById(firstErrorKey) || document.querySelector('[name="' + firstErrorKey + '"]');
+                    if (firstEl) firstEl.focus();
+                }
+                showFeedback(feedback, friendlyMessage(res.status, data), false);
             }
-        });
+        } catch (err) {
+            showFeedback(feedback, 'We could not reach the server. Please check your connection and try again — your answers are saved on this device.', false);
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = origHtml;
+            refreshIcons();
+        }
+    });
 
         var anotherBtn = document.getElementById('nominate-another-btn');
         if (anotherBtn) {

@@ -307,7 +307,14 @@ class Security
     public static function isValidHttpUrl(string $url): bool
     {
         $url = trim($url);
-        if ($url === '' || mb_strlen($url) > 255 || filter_var($url, FILTER_VALIDATE_URL) === false) {
+        if ($url === '' || mb_strlen($url) > 255) {
+            return false;
+        }
+        // Allow URLs without scheme by prepending http:// for validation
+        if (!preg_match('~^https?://~i', $url)) {
+            $url = 'http://' . $url;
+        }
+        if (filter_var($url, FILTER_VALIDATE_URL) === false) {
             return false;
         }
         $parts = parse_url($url);
@@ -315,6 +322,26 @@ class Security
             && in_array(strtolower($parts['scheme']), ['http', 'https'], true)
             && !empty($parts['host'])
             && strpos($parts['host'], '.') !== false;
+    }
+
+    /**
+     * More lenient URL validation for user-provided links (accepts veenafrica.com, example.org, etc.)
+     */
+    public static function isValidLenientUrl(string $url): bool
+    {
+        $url = trim($url);
+        if ($url === '' || mb_strlen($url) > 255) {
+            return false;
+        }
+        // Allow URLs without scheme
+        if (!preg_match('~^https?://~i', $url)) {
+            $url = 'http://' . $url;
+        }
+        if (filter_var($url, FILTER_VALIDATE_URL) === false) {
+            return false;
+        }
+        $parts = parse_url($url);
+        return !empty($parts['host']) && strpos($parts['host'], '.') !== false;
     }
 
     public static function truthy($value): bool

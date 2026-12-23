@@ -1,0 +1,25 @@
+$errors = [];
+        if (mb_strlen($nominatorName) < 2) $errors[] = 'Please provide your full name.';
+        if (mb_strlen($nominatorOrg) < 2) $errors[] = 'Please provide your organisation.';
+        if (mb_strlen($nominatorTitle) < 2) $errors[] = 'Please provide your professional title.';
+        if (!Security::isValidEmail($nominatorEmail)) $errors[] = 'Please provide a valid email address.';
+        if (mb_strlen($nominatorPhone) < 7) $errors[] = 'Please provide your phone number including country code.';
+        if (mb_strlen($nomineeName) < 2) $errors[] = 'Please provide the nominee’s full name.';
+        if (mb_strlen($nomineeTitle) < 2) $errors[] = 'Please provide the nominee’s professional title.';
+        if (mb_strlen($nomineeOrg) < 2) $errors[] = 'Please provide the nominee’s organisation.';
+        if (!in_array($nomineeCountry, $countries, true)) $errors[] = 'Please select the nominee’s country.';
+        if (!Security::isValidEmail($nomineeEmail)) $errors[] = 'Please provide a valid nominee email address.';
+        if ($bioWords < 20) $errors[] = 'Please provide a biography of at least 20 words.';
+        if ($bioWords > 150) $errors[] = 'Biography exceeds 150 words (' . $bioWords . ' words). Please shorten it.';
+        if (!in_array($track, SpeakerNominations::tracks(), true)) $errors[] = 'Please select the most relevant thematic track.';
+        if (!in_array($format, SpeakerNominations::formats(), true)) $errors[] = 'Please select a preferred speaking format.';
+        if (mb_strlen($topic) < 5) $errors[] = 'Please provide the proposed topic.';
+        if (mb_strlen($contribution) < 100) $errors[] = 'Please explain the proposed contribution in at least 100 characters.';
+        if ($linkedin !== '' && !Security::isValidHttpUrl($linkedin)) $errors[] = 'The LinkedIn URL provided is not valid.';
+        if (mb_strlen($diversity) < 50) $errors[] = 'Please explain how this nominee contributes to TAEF’s diversity goals (at least 50 characters).';
+        if (!$confirmAccuracy || !$confirmNoGuarantee || !$confirmInformed) $errors[] = 'Please confirm all three declaration statements.';
+        if ($errors) {
+            $this->jsonResponse(['success' => false, 'message' => implode(' ', $errors), 'errors' => $errors], 422);
+        }
+
+        

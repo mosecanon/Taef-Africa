@@ -85,6 +85,51 @@ include __DIR__ . '/layout/header.php';
 
     </div>
 
+    <!-- User Management Section -->
+    <div class="glass-panel p-6 rounded-2xl border border-emerald-500/20 mb-6 space-y-4">
+        <h3 class="text-sm font-mono font-bold text-slate-900 uppercase tracking-wider">User Management</h3>
+        <p class="text-xs text-slate-400 font-mono">Manage admin panel users with roles and permissions. <strong>First super admin: mosecanon@taef.africa</strong></p>
+        
+        <!-- Current Users Summary -->
+        <div class="mb-4">
+            <div class="flex items-center gap-3 text-xs text-slate-500">
+                <span>Total Admins:</span>
+                <span id="admin-count" class="font-medium">Loading...</span>
+            </div>
+        </div>
+        
+        <!-- Add New User Form -->
+        <form id="add-user-form" class="space-y-3 pt-3 border-t border-emerald-950/20">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[10px] text-slate-500 uppercase tracking-wider">Username</label>
+                    <input type="text" name="username" required placeholder="e.g. mosecanon" class="w-full px-3 py-2 rounded-lg bg-black/60 border border-white/10 text-white placeholder-slate-600 focus:outline-none focus:border-lime-accent transition-colors">
+                </div>
+                <div>
+                    <label class="block text-[10px] text-slate-500 uppercase tracking-wider">Email</label>
+                    <input type="email" name="email" required placeholder="e.g. mosecanon@taef.africa" class="w-full px-3 py-2 rounded-lg bg-black/60 border border-white/10 text-white placeholder-slate-600 focus:outline-none focus:border-lime-accent transition-colors">
+                </div>
+            </div>
+            <div>
+                <label class="block text-[10px] text-slate-500 uppercase tracking-wider">Role</label>
+                <select name="role" class="w-full px-3 py-2 rounded-lg bg-black/60 border border-white/10 text-white placeholder-slate-600 focus:outline-none focus:border-lime-accent transition-colors">
+                    <option value="superadmin">superadmin</option>
+                    <option value="admin">admin</option>
+                </select>
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-full bg-lime-accent hover:bg-lime-kinetic text-black font-mono font-bold text-xs uppercase tracking-widest transition-all duration-200 flex items-center justify-center gap-2">
+                <span>Add User</span>
+                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+            </button>
+        </form>
+        
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-2 gap-2 text-xs text-slate-500">
+            <div>Super Admins: <span id="superadmin-count">0</span></div>
+            <div>Regular Admins: <span id="admin-count-2">0</span></div>
+        </div>
+    </div>
+
     <!-- Awards Desk -->
     <a href="<?= url('/admin/awards') ?>" class="block p-5 rounded-2xl bg-black/60 border border-yellow-400/25 hover:border-yellow-400/50 transition-all">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs font-mono">
@@ -255,6 +300,71 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // User Management: Load current admins
+    async function loadAdmins() {
+        try {
+            const res = await fetch('<?= url('/admin/api/users') ?>');
+            const data = await res.json();
+            
+            if (data.success && data.users) {
+                const countEl = document.getElementById('admin-count');
+                const superadminEl = document.getElementById('superadmin-count');
+                const adminCountEl = document.getElementById('admin-count-2');
+                
+                countEl.textContent = data.users.length;
+                
+                let superadminCount = 0;
+                let adminCount = 0;
+                
+                data.users.forEach(user => {
+                    if (user.role === 'superadmin') {
+                        superadminCount++;
+                    } else {
+                        adminCount++;
+                    }
+                });
+                
+                superadminEl.textContent = superadminCount;
+                adminCountEl.textContent = adminCount;
+            }
+        } catch (e) {
+            console.error('Failed to load admins:', e);
+        }
+    }
+    
+    // Add new user form
+    const addUserForm = document.getElementById('add-user-form');
+    if (addUserForm) {
+        addUserForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(addUserForm);
+            const data = Object.fromEntries(formData.entries());
+            
+            try {
+                const res = await fetch('<?= url('/admin/api/users') ?>', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+                
+                if (result.success) {
+                    showToast(result.message || 'User added successfully', true);
+                    addUserForm.reset();
+                    loadAdmins();
+                } else {
+                    showToast(result.message || 'Error adding user', false);
+                }
+            } catch (err) {
+                showToast('Failed to connect to admin server', false);
+            }
+        });
+    }
+    
+    // Initial load
+    loadAdmins();
 });
 </script>
 

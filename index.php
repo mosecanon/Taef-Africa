@@ -69,6 +69,8 @@ $router->post('/api/speaker-pitch', [ApiController::class, 'speakerApplication']
 $router->post('/api/contact', [ApiController::class, 'contactMessage']);
 $router->get('/api/speakers', [ApiController::class, 'getSpeakers']);
 $router->get('/api/system-status', [ApiController::class, 'systemStatus']);
+$router->get('/admin/api/users', [ApiController::class, 'adminListUsers']);
+$router->post('/admin/api/users', [ApiController::class, 'adminCreateUser']);
 $router->get('/api/csrf-token', [ApiController::class, 'csrfToken']);
 $router->get('/api/awards', [ApiController::class, 'getAwardsMeta']);
 $router->get('/api/awards/candidates', [ApiController::class, 'getAwardCandidates']);

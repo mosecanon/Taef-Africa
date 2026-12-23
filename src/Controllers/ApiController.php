@@ -753,4 +753,91 @@ class ApiController
             'timestamp' => date('c')
         ]);
     }
+
+    /** GET /admin/api/users - List all admin users */
+    public function adminListUsers(): void
+    {
+        Security::sendSecurityHeaders(true);
+
+        if (!Security::isSameOriginRequest(false)) {
+            $this->jsonResponse(['success' => false, 'message' => 'Requests must originate from the admin panel.'], 403);
+        }
+
+        try {
+            $pdo = Database::getConnection();
+            $stmt = $pdo->query("SELECT id, username, email, role, last_login, created_at FROM admin_users ORDER BY role DESC, created_at DESC");
+            $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            $this->jsonResponse([
+                'success' => true,
+                'users' => $users,
+                'total' => count($users)
+            ]);
+        } catch (Exception $e) {
+            error_log("Admin users list error: " . $e->getMessage());
+            $this->jsonResponse(['success' => false, 'message' => 'Unable to load admin users.'], 500);
+        }
+    }
+
+    /** POST /admin/api/users - Add new admin user */
+    public function adminCreateUser(): void
+    {
+        Security::sendSecurityHeaders(true);
+
+        if (!Security::isSameOriginRequest(false)) {
+            $this->jsonResponse(['success' => false, 'message' => 'Requests must originate from the admin panel.'], 403);
+        }
+
+        try {
+            $data = $this->getRequestData();
+
+            // Validate required fields
+            if (empty($data['username'] ?? '') || empty($data['email'] ?? '')) {
+                $this->jsonResponse(['success' => false, 'message' => 'Username and email are required.'], 422);
+            }
+
+            // Check if username or email already exists
+            $pdo = Database::getConnection();
+            
+            $stmt = $pdo->prepare("SELECT count(*) as cnt FROM admin_users WHERE username = ? OR email = ?");
+            $stmt->execute([$data['username'], $data['email']]);
+            $existing = $stmt->fetch();
+
+            if ($existing['cnt'] > 0) {
+                $this->jsonResponse(['success' => false, 'message' => 'Username or email already exists.'], 422);
+            }
+
+            // Hash the password - default to 'admin123' for new users, or use provided password
+            $password = $data['password'] ?? 'admin123';
+            $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+            // Set default role if not provided
+            $role = $data['role'] ?? 'admin';
+
+            // Insert the new admin user
+            $stmt = $pdo->prepare("
+                INSERT INTO admin_users (username, email, password_hash, role)
+                VALUES (:username, :email, :password_hash, :role)
+            ");
+            $stmt->execute([
+                ':username' => $data['username'],
+                ':email' => $data['email'],
+                ':password_hash' => $passwordHash,
+                ':role' => $role
+            ]);
+
+            $this->jsonResponse([
+                'success' => true,
+                'message' => 'Admin user added successfully.',
+                'user' => [
+                    'username' => $data['username'],
+                    'email' => $data['email'],
+                    'role' => $role
+                ]
+            ]);
+        } catch (Exception $e) {
+            error_log("Admin create user error: " . $e->getMessage());
+            $this->jsonResponse(['success' => false, 'message' => 'Unable to create admin user.'], 500);
+        }
+    }
 }
